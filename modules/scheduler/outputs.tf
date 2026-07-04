@@ -47,7 +47,7 @@ output "start_schedules" {
 
 output "schedule_summary" {
   description = "Human-readable weekly availability windows in configured timezone."
-  value       = "Mon–Fri 06:00–11:00; Sat 18:00–00:00; Sun 06:00–00:00 (${var.timezone})"
+  value       = "Daily 06:00–11:00 (${var.timezone})"
 }
 
 output "schedule_ec2" {

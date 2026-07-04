@@ -1,16 +1,15 @@
 # scheduler
 
-Weekly **EC2 + RDS stop/start** for MVP cost savings using **EventBridge Scheduler** (timezone-aware) and a small **Lambda** (128 MB).
+Daily **EC2 + RDS stop/start** for MVP cost savings using **EventBridge Scheduler** (timezone-aware) and a small **Lambda** (128 MB).
 
 ## Schedule (IST / `Asia/Kolkata`)
 
-| Day | Running window | Start rule | Stop rule |
-|-----|----------------|------------|-----------|
-| **Mon–Fri** | 06:00–11:00 (5 h) | `cron(0 6 ? * MON-FRI *)` | `cron(0 11 ? * MON-FRI *)` |
-| **Saturday** | 18:00–00:00 (6 h) | `cron(0 18 ? * SAT *)` | `cron(0 0 ? * SUN *)` |
-| **Sunday** | 06:00–00:00 (18 h) | `cron(0 6 ? * SUN *)` | `cron(0 0 ? * MON *)` |
+| Action | Time | Cron |
+|--------|------|------|
+| **Start** | 06:00 daily | `cron(0 6 * * ? *)` |
+| **Stop** | 11:00 daily | `cron(0 11 * * ? *)` |
 
-Six EventBridge Scheduler rules (3 start + 3 stop). Storage (gp3) still bills while RDS exists.
+Two EventBridge Scheduler rules (1 start + 1 stop). Storage (gp3) still bills while RDS exists.
 
 ## Dependency order
 
@@ -52,7 +51,7 @@ module "scheduler" {
   timezone = "Asia/Kolkata"
   enabled  = var.enable_cost_schedule
 
-  # Optional: override built-in weekly defaults
+  # Optional: override built-in daily defaults
   # start_schedules = { ... }
   # stop_schedules  = { ... }
 }
@@ -63,8 +62,8 @@ module "scheduler" {
 | Name | Default | Description |
 |------|---------|-------------|
 | `timezone` | `Asia/Kolkata` | IANA timezone for cron |
-| `start_schedules` | Built-in Mon–Sun windows | Map of start rules (empty = defaults) |
-| `stop_schedules` | Built-in Mon–Sun windows | Map of stop rules (empty = defaults) |
+| `start_schedules` | Daily 06:00 | Map of start rules (empty = defaults) |
+| `stop_schedules` | Daily 11:00 | Map of stop rules (empty = defaults) |
 | `enabled` | `true` | Create schedules |
 | `ec2_instance_id` | `""` | Skip EC2 when empty |
 | `db_instance_identifier` | `""` | Skip RDS when empty |
@@ -76,7 +75,7 @@ Set `enable_cost_schedule = false` in environment tfvars. Lambda/IAM remain; Eve
 
 ## Operational notes
 
-1. **API impact:** EC2 and RDS are down outside the weekly windows above. Vercel frontend still serves static pages; API returns errors until the next start rule fires.
+1. **API impact:** EC2 and RDS are down outside 06:00–11:00 IST. Vercel frontend still serves static pages; API returns errors until the next start rule fires.
 2. **Logs:** CloudWatch `/aws/lambda/<name-prefix>-cost-scheduler`
 3. **Manual override (Terraform-managed resources only):**
    ```bash
@@ -88,8 +87,8 @@ Set `enable_cost_schedule = false` in environment tfvars. Lambda/IAM remain; Eve
 
 | Component | ~USD/mo |
 |-----------|---------|
-| EventBridge Scheduler | ~$0 (6 weekly rules) |
-| Lambda (6 invocations/day max) | ~$0 |
+| EventBridge Scheduler | ~$0 (2 daily rules) |
+| Lambda (2 invocations/day) | ~$0 |
 | CloudWatch Logs (3d) | ~$0.05 |
 
 Savings come from **EC2 + RDS compute** while stopped.

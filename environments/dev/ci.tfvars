@@ -18,6 +18,6 @@ api_port          = 8080
 enable_backend_ssm_deploy = true
 github_backend_repository = "gvsharma/gamyaboutique"
 
-# Cost scheduler: Mon–Fri 06:00–11:00; Sat 18:00–00:00; Sun 06:00–00:00 IST (EC2 + RDS)
+# Cost scheduler: daily 06:00 start / 11:00 stop IST (gamya-couture-dev-api + gamya-couture-dev-pg)
 enable_cost_schedule = true
 schedule_timezone    = "Asia/Kolkata"
