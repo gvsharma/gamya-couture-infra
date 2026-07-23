@@ -29,7 +29,7 @@ Disable for 24/7 operation: `enable_cost_schedule = false`
 ## Cost levers
 
 1. **Scheduler** — EC2 + RDS off ~83% of the week (~29 h running of 168 h).
-2. **Cheapest SKUs** — dev `t3.micro` EC2 + `db.t4g.micro` RDS; prod `t4g.micro` EC2.
+2. **Cheapest SKUs** — dev `t3.medium` EC2 + `db.t4g.micro` RDS; prod `t4g.micro` EC2.
 3. **No NAT** — EC2 in public subnet with tight SG; RDS private, SG-to-SG only.
 4. **No paid RDS features** — no Multi-AZ, backups, Performance Insights, log exports.
 5. **gp3 minimum storage** — 20 GB RDS, 8 GB EC2 root (dev).

@@ -6,7 +6,7 @@
 |----------|------|
 | Naming | `gamya-couture-dev-*` |
 | VPC | `10.50.0.0/16` (public EC2 + private RDS subnets) |
-| EC2 | Amazon Linux 2023, `t3.micro` |
+| EC2 | Amazon Linux 2023, `t3.medium` |
 | RDS | PostgreSQL 17, `db.t4g.micro`, 20 GB gp3 (private) |
 | Scheduler | Daily 06:00–11:00 IST (EC2 + RDS stop/start) |
 | Backend deploy | S3 JAR bucket + GitHub OIDC → SSM (no SSH from runners) |

@@ -49,7 +49,7 @@ variable "enable_ssh" {
 variable "ec2_instance_type" {
   type        = string
   description = "Dev API instance type."
-  default     = "t3.micro"
+  default     = "t3.medium"
 }
 
 variable "ec2_key_name" {
