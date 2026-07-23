@@ -6,7 +6,7 @@ Approximate USD. Vercel frontend is **not** billed on AWS. Use the [AWS Pricing 
 
 | Resource | SKU | 24/7 | Scheduled (~29 h/week running) |
 |----------|-----|------|--------------------------------|
-| EC2 API | `t3.micro` | ~$7.50/mo | ~$1.50/mo |
+| EC2 API | `t3.medium` | ~$30/mo | ~$5.20/mo |
 | RDS PostgreSQL | `db.t4g.micro` + 20 GB gp3 | ~$15/mo | ~$3.00/mo compute + ~$2.30 storage |
 | Elastic IP | attached | ~$0 | ~$0 |
 | VPC / subnets / SG | no NAT | ~$0 | ~$0 |
@@ -15,8 +15,8 @@ Approximate USD. Vercel frontend is **not** billed on AWS. Use the [AWS Pricing 
 
 | Scenario | ~USD/mo | ~INR/mo (@83) |
 |----------|---------|----------------|
-| **24/7 (scheduler disabled)** | **~$25** | **~₹2,075** |
-| **Scheduled (recommended)** | **~$7** | **~₹580** |
+| **24/7 (scheduler disabled)** | **~$47** | **~₹3,900** |
+| **Scheduled (recommended)** | **~$11** | **~₹910** |
 
 **Scheduled uptime:** Mon–Fri 06:00–11:00 (5 h × 5); Sat 18:00–00:00 (6 h); Sun 06:00–00:00 (18 h) ≈ 29 h/week (~139 h/mo).
 
