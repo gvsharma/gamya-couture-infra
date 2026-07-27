@@ -11,7 +11,7 @@ vpc_cidr = "10.50.0.0/16"
 enable_ssh = true
 admin_cidr = "127.0.0.1/32"
 
-ec2_instance_type = "t3.micro"
+ec2_instance_type = "t3.medium"
 api_port          = 8080
 
 # Backend deploy: S3 artifact bucket + GitHub OIDC → SSM Run Command (no SSH from runners)
