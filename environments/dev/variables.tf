@@ -49,7 +49,7 @@ variable "enable_ssh" {
 variable "ec2_instance_type" {
   type        = string
   description = "Dev API instance type."
-  default     = "t3.micro"
+  default     = "t3.medium"
 }
 
 variable "ec2_key_name" {
@@ -126,7 +126,7 @@ variable "db_username" {
 
 variable "enable_cost_schedule" {
   type        = bool
-  description = "Enable EC2+RDS stop/start schedules (daily 06:00 start / 11:00 stop IST by default)."
+  description = "Enable EC2+RDS stop/start schedules (daily 11:00 stop IST by default; no automatic start)."
   default     = true
 }
 
@@ -150,6 +150,6 @@ variable "schedule_start_overrides" {
     expression  = string
     description = optional(string, "")
   }))
-  description = "Optional start rules (key = schedule name). Empty map uses module default (daily 06:00 IST)."
+  description = "Optional start rules (key = schedule name). Empty map creates no start rules."
   default     = {}
 }

@@ -47,7 +47,7 @@ variable "start_schedules" {
     expression  = string
     description = optional(string, "")
   }))
-  description = "EventBridge Scheduler start rules (key = schedule name). Empty map uses built-in Mon–Sun IST defaults."
+  description = "EventBridge Scheduler start rules (key = schedule name). Empty map creates no start rules."
   default     = {}
 }
 

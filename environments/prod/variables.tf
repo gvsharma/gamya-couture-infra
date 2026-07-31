@@ -114,7 +114,7 @@ variable "db_username" {
 
 variable "enable_cost_schedule" {
   type        = bool
-  description = "Enable EC2+RDS stop/start schedules (Mon–Fri 06:00–11:00; Sat 18:00–00:00; Sun 06:00–00:00 IST by default)."
+  description = "Enable EC2+RDS stop/start schedules (daily 11:00 stop IST by default; no automatic start)."
   default     = true
 }
 
@@ -138,7 +138,7 @@ variable "schedule_start_overrides" {
     expression  = string
     description = optional(string, "")
   }))
-  description = "Optional start rules (key = schedule name). Empty map uses module defaults."
+  description = "Optional start rules (key = schedule name). Empty map creates no start rules."
   default     = {}
 }
 

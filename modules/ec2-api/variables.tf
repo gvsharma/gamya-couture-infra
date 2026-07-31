@@ -16,7 +16,7 @@ variable "security_group_ids" {
 variable "instance_type" {
   type        = string
   description = "EC2 instance type."
-  default     = "t3.micro"
+  default     = "t3.medium"
 }
 
 variable "ami_id" {

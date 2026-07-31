@@ -22,6 +22,6 @@ db_username = "gamya_admin"
 
 ec2_instance_type = "t4g.micro"
 
-# Cost scheduler: daily 06:00 start / 11:00 stop IST (EC2 + RDS)
+# Cost scheduler: daily 11:00 stop IST (EC2 + RDS). No automatic start — start manually or via deploy.
 enable_cost_schedule = true
 schedule_timezone    = "Asia/Kolkata"

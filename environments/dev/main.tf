@@ -1,6 +1,6 @@
 # ------------------------------------------------------------------------------
 # Dev environment — minimal API stack for Vercel frontend (ap-south-1)
-# VPC + public subnet + private RDS subnets + EC2 (Amazon Linux 2023, t3.micro)
+# VPC + public subnet + private RDS subnets + EC2 (Amazon Linux 2023, t3.medium)
 # + cheapest PostgreSQL RDS (private, EC2 SG → RDS SG only)
 # ------------------------------------------------------------------------------
 
