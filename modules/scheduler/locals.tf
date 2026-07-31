@@ -9,14 +9,8 @@ locals {
   rds_instance_arn = var.schedule_rds ? "arn:aws:rds:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:db:${var.db_instance_identifier}" : null
   ec2_instance_arn = var.schedule_ec2 ? "arn:aws:ec2:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:instance/${var.ec2_instance_id}" : null
 
-  # Default schedule (timezone from var.timezone, typically Asia/Kolkata IST):
-  #   Every day: start 06:00, stop 11:00
-  default_start_schedules = {
-    daily_morning = {
-      expression  = "cron(0 6 * * ? *)"
-      description = "Daily 06:00"
-    }
-  }
+  # Default: no automatic start rules. Set start_schedules explicitly to enable.
+  default_start_schedules = {}
 
   default_stop_schedules = {
     daily_morning = {

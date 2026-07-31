@@ -1,13 +1,13 @@
 # scheduler
 
-Daily **EC2 + RDS stop/start** for MVP cost savings using **EventBridge Scheduler** (timezone-aware) and a small **Lambda** (128 MB).
+Daily **EC2 + RDS stop** for MVP cost savings using **EventBridge Scheduler** (timezone-aware) and a small **Lambda** (128 MB). **Start rules are opt-in** (empty by default).
 
 ## Schedule (IST / `Asia/Kolkata`)
 
 | Action | Time | Cron |
 |--------|------|------|
-| **Start** | 06:00 daily | `cron(0 6 * * ? *)` |
 | **Stop** | 11:00 daily | `cron(0 11 * * ? *)` |
+| **Start** | — | None by default; set `start_schedules` to enable |
 
 Two EventBridge Scheduler rules (1 start + 1 stop). Storage (gp3) still bills while RDS exists.
 
@@ -62,7 +62,7 @@ module "scheduler" {
 | Name | Default | Description |
 |------|---------|-------------|
 | `timezone` | `Asia/Kolkata` | IANA timezone for cron |
-| `start_schedules` | Daily 06:00 | Map of start rules (empty = defaults) |
+| `start_schedules` | _(none)_ | Map of start rules (empty = no automatic start) |
 | `stop_schedules` | Daily 11:00 | Map of stop rules (empty = defaults) |
 | `enabled` | `true` | Create schedules |
 | `ec2_instance_id` | `""` | Skip EC2 when empty |
