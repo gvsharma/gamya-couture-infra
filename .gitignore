@@ -1,5 +1,8 @@
 # Terraform
 .terraform/
+
+# Generated Lambda build artifacts (scheduler module)
+modules/scheduler/.build/
 *.tfstate
 *.tfstate.*
 *.tfplan
