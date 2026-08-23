@@ -1,0 +1,5 @@
+{
+  "name": "gamya-couture-infra",
+  "user": "ubuntu",
+  "install": "bash .cursor/install.sh"
+}
