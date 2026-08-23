@@ -12,6 +12,17 @@ TF_VERSION="1.9.8"
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$repo_root"
 
+# Use sudo only when needed and available (build pods may already run as root).
+as_root() {
+  if [ "$(id -u)" -eq 0 ]; then
+    "$@"
+  elif command -v sudo >/dev/null 2>&1; then
+    sudo "$@"
+  else
+    "$@"
+  fi
+}
+
 install_terraform() {
   local want="$1"
   if command -v terraform >/dev/null 2>&1 && terraform version | grep -q "Terraform v${want}$"; then
@@ -24,7 +35,7 @@ install_terraform() {
   curl -fsSL -o "${tmp}/terraform.zip" \
     "https://releases.hashicorp.com/terraform/${want}/terraform_${want}_linux_amd64.zip"
   unzip -o -q "${tmp}/terraform.zip" -d "${tmp}"
-  sudo install -m 0755 "${tmp}/terraform" /usr/local/bin/terraform
+  as_root install -m 0755 "${tmp}/terraform" /usr/local/bin/terraform
   rm -rf "${tmp}"
   terraform version
 }
